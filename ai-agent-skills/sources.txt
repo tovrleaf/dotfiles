@@ -1,0 +1,6 @@
+# Third-party skills, fetched into vendor/ by install.sh.
+# Each one becomes a local Claude Code plugin of manual-only commands,
+# invoked as /<name>:<command>.
+#
+# name              repo                                            folder in repo            ref
+visual-explainer    https://github.com/nicobailon/visual-explainer  plugins/visual-explainer  v0.15.0
