@@ -1,4 +1,8 @@
+tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "debpalash/tap"
+tap "hashicorp/tap"
 tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
+tap "sok/homebrew", "git@gitlab.sok.fi:sok-system-team/devops-tools/homebrew.git", trusted: { casks: ["wh"] }
 tap "tesslio/tap"
 # Search tool like grep, but optimized for programmers
 brew "ack"
@@ -18,6 +22,8 @@ brew "ccat"
 brew "cloc"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
+# TIFF library and utilities
+brew "libtiff"
 # Good-lookin' diffs with diff-highlight and more
 brew "diff-so-fancy"
 # Load/unload environment variables based on $PWD
@@ -32,6 +38,8 @@ brew "dust"
 brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -44,10 +52,10 @@ brew "git-delta"
 brew "glab"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
 # Configurable static site generator
 brew "hugo"
-# TIFF library and utilities
-brew "libtiff"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -82,12 +90,18 @@ brew "tree"
 brew "universal-ctags"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Your CLI home video recorder
+brew "vhs"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Internet file retriever
 brew "wget"
+# Port of OpenAI's Whisper model in C/C++
+brew "whisper.cpp"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # UNIX shell (command interpreter)
@@ -100,6 +114,8 @@ brew "zsh-completions"
 brew "zsh-history-substring-search"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# Terraform
+brew "hashicorp/tap/terraform", trusted: true
 # CLI and MCP to provide coding agents the context they are missing
 brew "tesslio/tap/tessl", trusted: true
 # Enable Windows-like alt-tab
@@ -116,15 +132,23 @@ cask "caffeine"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Menu bar app for tracking agentic coding limits and usage
+cask "codexbar"
 cask "font-hack-nerd-font"
 cask "font-sf-mono-nerd-font-ligaturized"
 cask "font-sf-pro"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Free and open-source image editor
+cask "gimp"
 # Grammarly for desktop
 cask "grammarly-desktop"
 # Windows manager and desktop organiser
 cask "hazeover"
+# Desktop app for terminals and coding agents
+cask "herdr-app"
 # AI-powered productivity tool for the command-line
 cask "kiro-cli"
 # Productivity tool
@@ -139,9 +163,12 @@ cask "telegram"
 cask "vimr"
 # Voice to text app
 cask "voiceink"
+# Local AI voice studio for cloning, speech, dubbing, and transcription
+cask "debpalash/tap/voicestudio", trusted: true
 # Native desktop client for WhatsApp
 cask "whatsapp"
 # Mind mapping and brainstorming tool
 cask "xmind"
 go "github.com/air-verse/air"
 go "github.com/a-h/templ/cmd/templ"
+npm "@get-dx/cli"
