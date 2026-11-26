@@ -1,0 +1,35 @@
+onboarding = false
+
+
+[keys]
+prefix = "ctrl+x"
+split_horizontal = "prefix+V"
+
+# Direct pane navigation (matching tmux config)
+focus_pane_left = "alt+ctrl+h"
+focus_pane_down = "alt+ctrl+j"
+focus_pane_up = "alt+ctrl+k"
+focus_pane_right = "alt+ctrl+l"
+
+# =============================================================================
+# LAYOUTS
+# =============================================================================
+
+# VSCode-like layout: vertical split 4:1, left side horizontal 3:1
+# Same as tmux prefix+W
+[[keys.command]]
+key = "prefix+shift+w"
+type = "shell"
+command = "herdr pane split --direction right --ratio 0.7 && herdr pane split --direction down --ratio 0.75"
+description = "Dev layout (editor + sidebar + terminal)"
+
+[ui]
+status_indicators = "symbols"
+
+show_agent_labels_on_pane_borders = false
+[ui.sound]
+enabled = true
+
+[update]
+version_check = false
+manifest_check = false
