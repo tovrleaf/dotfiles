@@ -16,3 +16,6 @@
 	navigate = true
 [merge]
 	conflictStyle = zdiff3
+[alias]
+	prune-merged = !git branch --merged main | tr -d ' *' | grep -vx \"$(git symbolic-ref --short refs/remotes/origin/HEAD | sed 's|origin/||')\" | xargs -I{} printf 'git branch -D {} && git push origin --delete {}\\n'
+	prune-gone = !git fetch --prune -q && git for-each-ref --format=\"%(refname:short) %(upstream:track)\" refs/heads | awk -v cur=\"$(git branch --show-current)\" '$2==\"[gone]\" && $1!=cur {print \"git branch -D \" $1}'
