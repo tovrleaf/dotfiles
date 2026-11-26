@@ -14,3 +14,7 @@ warehouse/
 claude/*
 !claude/skills/
 claude/skills/synced/
+
+# CodexBar: track config only
+codexbar/*.lock
+codexbar/providers/
