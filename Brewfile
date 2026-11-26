@@ -1,4 +1,3 @@
-tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae"
 tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
 tap "tesslio/tap"
 # Search tool like grep, but optimized for programmers
@@ -120,7 +119,6 @@ cask "claude-code"
 cask "font-hack-nerd-font"
 cask "font-sf-mono-nerd-font-ligaturized"
 cask "font-sf-pro"
-cask "font-sketchybar-app-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Grammarly for desktop
@@ -133,8 +131,6 @@ cask "kiro-cli"
 cask "launchbar"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
-# Tool that provides consistent, highly configurable symbols for apps
-cask "sf-symbols"
 # Instant messaging application focusing on security
 cask "signal"
 # Messaging app with a focus on speed and security
