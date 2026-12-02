@@ -4,6 +4,8 @@
 #   - every upstream command, made manual-only (disable-model-invocation)
 #   - "Load the <name> skill" rewritten to read the vendored SKILL.md by path
 #   - $@ rewritten to $ARGUMENTS
+#   - a folder of skills (<skill>/SKILL.md) and no commands: one command per
+#     skill that reads it by path, named without the "<name>-" prefix
 #   - no skill of its own, so nothing is triggered or kept in context
 # Then registers this directory as the "ai-agent-skills" marketplace and
 # installs or updates each plugin.
@@ -75,6 +77,11 @@ build() {
 }
 EOF
 
+  if [ ! -d "$src/commands" ]; then
+    skill_commands "$name" "$src" "$out"
+    return
+  fi
+
   for f in "$src"/commands/*.md; do
     # Add the flag as the last frontmatter line, and point the skill load at
     # the vendored SKILL.md (or add that line after the frontmatter).
@@ -100,6 +107,39 @@ EOF
     ' "$f" > "$out/commands/$(basename "$f")"
   done
   echo "$name: built $(ls "$out/commands" | wc -l | tr -d ' ') commands"
+}
+
+# A source that ships skills, not commands: one manual-only command per
+# <skill>/SKILL.md, with the skill's description and argument hint.
+skill_commands() {
+  name=$1 src=$2 out=$3
+  for f in "$src"/*/SKILL.md; do
+    dir=$(basename "$(dirname "$f")")
+    cmd=${dir#"$name"-}
+    skill="$root_ref/vendor/$name/$dir/SKILL.md"
+    awk -v name="$name" -v skill="$skill" '
+      # Frontmatter: description (plain or folded ">") and argument-hint.
+      NR == 1 && $0 == "---" { fm = 1; next }
+      fm && $0 == "---" { exit }
+      fm && /^[a-z-]+:/ { key = $1; sub(/:$/, "", key); val = $0; sub(/^[a-z-]+:[ ]*/, "", val)
+                          if (val == ">" || val == "|") val = ""; field[key] = val; next }
+      fm && /^[ ]/ { line = $0; sub(/^[ ]+/, "", line); field[key] = field[key] (field[key] == "" ? "" : " ") line }
+      END {
+        d = field["description"]; gsub(/\\/, "\\\\", d); gsub(/"/, "\\\"", d)
+        print "---"
+        print "description: \"" d "\""
+        if (field["argument-hint"] != "") print "argument-hint: " field["argument-hint"]
+        print "disable-model-invocation: true"
+        print "---"
+        print ""
+        print "Read `" skill "` and follow it. Its directory is \"this skill'\''s directory\"."
+        print "Where it names /" name "-<x>, that is /" name ":<x> here, and /" name " is /" name ":" name "."
+        print ""
+        print "Arguments, if any: $ARGUMENTS"
+      }
+    ' "$f" > "$out/commands/$cmd.md"
+  done
+  echo "$name: built $(ls "$out/commands" | wc -l | tr -d ' ') commands from skills"
 }
 
 marketplace_json() {

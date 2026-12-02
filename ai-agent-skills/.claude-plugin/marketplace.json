@@ -2,6 +2,7 @@
   "name": "ai-agent-skills",
   "owner": { "name": "local" },
   "plugins": [
-    { "name": "visual-explainer", "source": "./plugins/visual-explainer" }
+    { "name": "visual-explainer", "source": "./plugins/visual-explainer" },
+    { "name": "ponytail", "source": "./plugins/ponytail" }
   ]
 }

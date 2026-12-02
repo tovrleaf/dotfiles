@@ -4,3 +4,5 @@
 #
 # name              repo                                            folder in repo            ref
 visual-explainer    https://github.com/nicobailon/visual-explainer  plugins/visual-explainer  v0.15.0
+# Skills only (no hooks): /ponytail:ponytail, :review, :audit, :debt, :gain, :help
+ponytail            https://github.com/DietrichGebert/ponytail      skills                    v5.3.3
