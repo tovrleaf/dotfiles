@@ -3,6 +3,7 @@ tap "debpalash/tap"
 tap "hashicorp/tap"
 tap "nikitabobko/tap", trusted: { casks: ["aerospace"] }
 tap "sok/homebrew", "git@gitlab.sok.fi:sok-system-team/devops-tools/homebrew.git", trusted: { casks: ["wh"] }
+tap "superradcompany/tap"
 tap "tesslio/tap"
 # Search tool like grep, but optimized for programmers
 brew "ack"
@@ -58,6 +59,8 @@ brew "herdr"
 brew "hugo"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
+# Simple terminal UI for git commands
+brew "lazygit"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Manage multiple Node.js versions
@@ -114,6 +117,8 @@ brew "zsh-history-substring-search"
 brew "zsh-syntax-highlighting"
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
+# Spins up lightweight VMs in milliseconds from SDKs
+brew "superradcompany/tap/microsandbox", trusted: true
 # CLI and MCP to provide coding agents the context they are missing
 brew "tesslio/tap/tessl", trusted: true
 # Enable Windows-like alt-tab
@@ -129,13 +134,16 @@ cask "caffeine"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
-cask "claude-code"
+cask "claude-code@latest"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Menu bar app for tracking agentic coding limits and usage
 cask "codexbar"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# San Francisco Mono with programming ligatures and Nerd Fonts icons
 cask "font-sf-mono-nerd-font-ligaturized"
+# San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
