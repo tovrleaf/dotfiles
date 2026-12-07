@@ -78,8 +78,6 @@ brew "powerlevel10k"
 brew "pwgen"
 # Code-search similar to ack
 brew "the_silver_searcher"
-# Programmatically correct mistyped console commands
-brew "thefuck"
 # Terminal multiplexer
 brew "tmux"
 # Plugin manager for tmux
